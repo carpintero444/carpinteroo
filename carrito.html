@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel-admin">
+    <h2 style="font-family: 'Playfair Display';">MI SELECCIÓN</h2>
+    {% if carrito %}
+        {% for item in carrito %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--arena);">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <img src="{{ url_for('static', filename=item.img) }}" style="width: 60px;">
+                <p>{{ item.nombre }} (x{{ item.cantidad }})</p>
+            </div>
+            <p>{{ item.precio }} COP</p>
+        </div>
+        {% endfor %}
+        <div style="text-align: right; margin-top: 40px;">
+            <p style="letter-spacing: 2px;">TOTAL: <b>{{ "{:,.0f}".format(total) }} COP</b></p>
+            <a href="/limpiar_carrito" style="color: var(--baq-rojo); font-size: 10px; text-decoration: none; margin-right: 20px;">VACIAR</a>
+            <button class="btn-compra" style="display: inline-block;">CONFIRMAR PEDIDO</button>
+        </div>
+    {% else %}
+        <p style="text-align: center; margin-top: 100px; letter-spacing: 3px;">CARRITO VACÍO</p>
+    {% endif %}
+</div>
+{% endblock %}

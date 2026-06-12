@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --hueso: #F9F8F5;
+    --arena: #EAE3D9;
+    --texto: #2C2C2C;
+    --baq-rojo: #A32E2E;
+    --baq-verde: #1E4D3B;
+    --baq-amarillo: #D4AF37;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--hueso);
+    color: var(--texto);
+}
+
+nav {
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 2px solid var(--baq-amarillo);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav h1 { font-family: 'Playfair Display'; letter-spacing: 3px; margin: 0; }
+
+.links { display: flex; gap: 25px; align-items: center; }
+.links a { text-decoration: none; color: var(--texto); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--arena); }
+.card { background: var(--hueso); padding: 40px; text-align: center; }
+.card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border: 1px solid var(--arena); margin-bottom: 20px; }
+
+.btn-compra {
+    width: 100%;
+    padding: 15px;
+    background: var(--texto);
+    color: white;
+    border: none;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-compra:hover { background: var(--baq-verde); }
+
+.badge-cart { background: var(--baq-rojo); color: white; padding: 2px 6px; border-radius: 50%; font-size: 9px; }
+
+input { padding: 10px; border: 1px solid var(--arena); background: white; font-family: 'Montserrat'; }

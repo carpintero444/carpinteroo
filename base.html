@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>081000 | LUXURY</title>
+</head>
+<body>
+    <nav>
+        <h1>01-8000</h1>
+        <div class="links">
+            <a href="/">COLECCIÓN</a>
+            <a href="/carrito">CARRITO <span class="badge-cart">{{ cart_count }}</span></a>
+            {% if session.es_admin %}<a href="/admin" style="color: var(--baq-rojo);">ADMIN</a>{% endif %}
+            {% if session.usuario %}<a href="/salir">SALIR</a>{% else %}<a href="/login">LOGIN</a>{% endif %}
+        </div>
+    </nav>
+    <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

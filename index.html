@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid">
+    {% for p in lista %}
+    <div class="card">
+        <img src="{{ url_for('static', filename=p.img) }}">
+        <h3 style="font-family: 'Playfair Display';">{{ p.nombre }}</h3>
+        <p style="color: var(--baq-verde); font-weight: 700;">{{ p.precio }} COP</p>
+        <form action="/agregar_al_carrito" method="POST">
+            <input type="hidden" name="nombre" value="{{ p.nombre }}">
+            <input type="hidden" name="precio" value="{{ p.precio }}">
+            <input type="hidden" name="img" value="{{ p.img }}">
+            <input type="number" name="cantidad" value="1" min="1" style="width: 50px; margin-bottom: 10px;">
+            <button type="submit" class="btn-compra">AÑADIR</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

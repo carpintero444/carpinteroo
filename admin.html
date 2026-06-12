@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 1100px; margin: 50px auto; font-family: 'Montserrat'; padding: 0 20px;">
+    <h1 style="font-family: 'Playfair Display'; letter-spacing: 2px; color: var(--baq-verde);">DASHBOARD 081000</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+        <div style="background: white; padding: 20px; border-bottom: 4px solid var(--baq-amarillo);">
+            <p style="font-size: 10px; color: #888; margin: 0;">VENTAS TOTALES</p>
+            <h2 style="margin: 5px 0;">$ {{ "{:,.0f}".format(ganancias) }}</h2>
+        </div>
+        <div style="background: white; padding: 20px; border-bottom: 4px solid var(--baq-verde);">
+            <p style="font-size: 10px; color: #888; margin: 0;">PEDIDOS</p>
+            <h2 style="margin: 5px 0;">{{ pedidos|length }}</h2>
+        </div>
+        <div style="background: white; padding: 20px; border-bottom: 4px solid var(--baq-rojo);">
+            <p style="font-size: 10px; color: #888; margin: 0;">PRODUCTOS ACTIVOS</p>
+            <h2 style="margin: 5px 0;">{{ productos|length }}</h2>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px;">
+        <section style="background: white; padding: 30px; border: 1px solid var(--arena);">
+            <h3 style="font-size: 12px; letter-spacing: 2px; margin-bottom: 20px;">GESTIÓN DE PRODUCTOS</h3>
+            <form action="/admin/agregar" method="POST" style="display: grid; gap: 10px; margin-bottom: 30px;">
+                <input type="text" name="nombre" placeholder="NOMBRE DEL ARTÍCULO" required>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" name="precio" placeholder="PRECIO" required style="flex: 2;">
+                    <input type="number" name="stock" placeholder="STOCK" required style="flex: 1;">
+                </div>
+                <input type="text" name="img" placeholder="NOMBRE_IMAGEN.PNG" required>
+                <button type="submit" style="background: var(--texto); color: white; padding: 15px; border: none; font-weight: bold; cursor: pointer;">ACTUALIZAR INVENTARIO</button>
+            </form>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                {% for p in productos %}
+                <tr style="border-bottom: 1px solid var(--hueso);">
+                    <td style="padding: 12px 0;"><b>{{ p.nombre }}</b></td>
+                    <td>{{ p.stock }} UNID.</td>
+                    <td style="text-align: right;"><a href="/admin/eliminar/{{ p.id }}" style="color: var(--baq-rojo); text-decoration: none;">ELIMINAR</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <section style="background: #111; color: white; padding: 30px;">
+            <h3 style="font-size: 12px; letter-spacing: 2px; color: var(--baq-amarillo);">ÚLTIMAS VENTAS</h3>
+            <div style="max-height: 400px; overflow-y: auto;">
+                {% for ped in pedidos %}
+                <div style="border-bottom: 1px solid #333; padding: 15px 0;">
+                    <p style="margin: 0; font-size: 13px;">{{ ped.usuario }}</p>
+                    <p style="margin: 5px 0; font-size: 11px; color: #aaa;">{{ ped.producto }} x{{ ped.cantidad }}</p>
+                    <p style="margin: 0; font-size: 10px; color: var(--baq-amarillo);">{{ ped.direccion }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

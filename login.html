@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="padding: 100px 50px; text-align: center; max-width: 400px; margin: auto;">
+    <h2 style="color: #c5a059; font-weight: 900;">INICIAR SESIÓN</h2>
+    <p style="font-size: 11px; margin-bottom: 30px;">BIENVENIDO DE NUEVO A 01-8000</p>
+
+    <form action="/login" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="email" name="correo" placeholder="CORREO ELECTRÓNICO" required 
+               style="padding: 15px; background: #111; color: #fff; border: 1px solid #333;">
+        
+        <input type="password" name="password" placeholder="CONTRASEÑA" required 
+               style="padding: 15px; background: #111; color: #fff; border: 1px solid #333;">
+        
+        <button type="submit" style="background: #1b4d3e; color: #fff; border: none; padding: 18px; font-weight: 900; cursor: pointer;">
+            ENTRAR AL PANEL
+        </button>
+    </form>
+</div>
+{% endblock %}
